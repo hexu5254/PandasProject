@@ -3,14 +3,14 @@ import pandas as pd
 
 # 1. 获取日线数据
 df = ak.stock_zh_a_hist(
-    symbol="601601",
+    symbol="600887",
     period="daily",
     start_date="20260201",
     end_date="20260313",
     adjust="qfq"
 )
 
-# 2. 计算均量线
+# 2. 计算均量线+ k
 df["MA5_VOL"] = df["成交量"].rolling(5).mean()
 df["MA10_VOL"] = df["成交量"].rolling(10).mean()
 df["MA20_VOL"] = df["成交量"].rolling(20).mean()
